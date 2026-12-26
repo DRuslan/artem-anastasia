@@ -802,7 +802,7 @@ body.gate-open{overflow:hidden}
   <div class="top-right">
     <button class="top-music is-paused" id="topMusicToggle" type="button" aria-pressed="false" aria-label="Включить музыку">
       <span class="music-icon">▶</span>
-      <span class="track">Justice — Ambulance Ride</span>
+      <span class="track">Justice — Flower In A Hurricane</span>
       <span class="hero-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </button>
     <a class="nav-cta" href="#guest-form">Я БУДУ! ♡</a>
@@ -819,7 +819,7 @@ body.gate-open{overflow:hidden}
     <button class="hero-menu" id="heroMenuBtn" aria-label="Открыть меню">☰</button>
     <button class="hero-music is-paused" id="musicToggle" type="button" aria-pressed="false" aria-label="Включить музыку">
       <span class="music-icon">▶</span>
-      <span class="track">Justice — Ambulance Ride</span>
+      <span class="track">Justice — Flower In A Hurricane</span>
       <span class="hero-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </button>
     <div class="hero-slide">1 / 9</div>
@@ -1046,7 +1046,7 @@ body.gate-open{overflow:hidden}
 
 <footer class="footer">27 · 01 · 2027 &nbsp; ✦ &nbsp; ARTEM &amp; ANASTASIA &nbsp; ✦ &nbsp; VICE CITY WEDDING</footer>
 
-<audio id="bgAudio" preload="auto" playsinline autoplay src="assets/Justice%20-%20Ambulance%20Ride%20%5BFrom%20GTAVI%20Original%20Score%5D.mp3"></audio>
+<audio id="bgAudio" preload="auto" playsinline autoplay src="assets/Justice%20-%20Flower%20In%20A%20Hurricane%20ft.%20Tame%20Impala%2C%20SZA%2C%20King%20Gizzard%20%26%20the%20Lizard%20Wizard.mp3"></audio>
 <button class="music-fab" id="musicFab" type="button" aria-pressed="false" aria-label="Включить музыку">▶</button>
 
 <script>
@@ -1109,10 +1109,10 @@ const heroObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: [0, 0.35, 0.7] });
 heroObserver.observe(document.getElementById('home'));
 
-/* Трек: assets/Justice - Ambulance Ride [From GTAVI Original Score].mp3
-   Старт с 33с, луп с 33с, автозапуск, HUD/FAB выключают. */
+/* Трек: assets/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Lizard Wizard.mp3
+   Старт с начала, луп, автозапуск, HUD/FAB выключают. */
 const MUSIC_START = 33;
-const TRACK_SRC = 'assets/' + encodeURIComponent('Justice - Ambulance Ride [From GTAVI Original Score].mp3');
+const TRACK_SRC = 'assets/' + encodeURIComponent('Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Lizard Wizard.mp3');
 const musicToggle = document.getElementById('musicToggle');
 const topMusicToggle = document.getElementById('topMusicToggle');
 const musicFab = document.getElementById('musicFab');
@@ -1353,8 +1353,8 @@ const fabObserver = new IntersectionObserver(([entry]) => {
 fabObserver.observe(document.getElementById('home'));
 
 (async function initMusic(){
-  musicToggle.querySelector('.track').textContent = 'Justice — Ambulance Ride';
-  topMusicToggle.querySelector('.track').textContent = 'Justice — Ambulance Ride';
+  musicToggle.querySelector('.track').textContent = 'Justice — Flower In A Hurricane';
+  topMusicToggle.querySelector('.track').textContent = 'Justice — Flower In A Hurricane';
   showGate();
   musicReady = await probeLocalTrack();
   if (!musicReady) {
