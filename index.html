@@ -152,7 +152,8 @@ section{position:relative;padding:clamp(72px,10vw,120px) clamp(18px,5vw,72px);sc
 
 /* ——— Hero ———
    Двигай только эти переменные:
-   --people-h     высота пары
+   --people-h     высота блока пары
+   --people-w     ширина блока пары (вуаль может обрезаться справа)
    --people-right отступ справа (можно отрицательный)
    --people-x     сдвиг пары по горизонтали (+ вправо, − влево)
    --people-y     сдвиг пары по вертикали (+ вниз, − вверх)
@@ -161,7 +162,8 @@ section{position:relative;padding:clamp(72px,10vw,120px) clamp(18px,5vw,72px);sc
 .hero{
   --city-pos: 50% 0%;
   --city-size: cover;
-  --people-h: min(100svh, 960px);
+  --people-h: min(92svh, 880px);
+  --people-w: min(58vw, 900px);
   --people-right: 0vw;
   --people-x: 0px;
   --people-y: 0px;
@@ -186,17 +188,26 @@ section{position:relative;padding:clamp(72px,10vw,120px) clamp(18px,5vw,72px);sc
   mix-blend-mode:multiply;
   pointer-events:none;
 }
-.hero-people{
+.hero-people-wrap{
   position:absolute;
   z-index:1;
   right:var(--people-right);
   bottom:0;
+  width:var(--people-w);
   height:var(--people-h);
-  width:auto;
-  max-width:none;
+  overflow:hidden;
   transform:translate(var(--people-x), var(--people-y));
   pointer-events:none;
   filter:drop-shadow(0 22px 46px rgba(8,2,20,.48));
+}
+.hero-people{
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:100%;
+  width:auto;
+  max-width:none;
+  pointer-events:none;
 }
 .hero-shade{
   position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -594,8 +605,9 @@ section:not(.hero):not(.closing){padding-top:clamp(100px,12vw,140px)}
 
 @media(max-width:1100px){
   .hero{
-    --people-h: min(96svh, 900px);
-    --people-right: -10vw;
+    --people-h: min(74svh, 720px);
+    --people-w: min(78vw, 800px);
+    --people-right: 0vw;
   }
   .hero-top{max-width:min(46%,500px)}
   .hero-lead{max-width:min(300px,38vw)}
@@ -616,8 +628,9 @@ section:not(.hero):not(.closing){padding-top:clamp(100px,12vw,140px)}
   .hero{
     --city-pos: 48% 0%;
     --city-size: auto 134%;
-    --people-h: min(80svh, 780px);
-    --people-right: -22vw;
+    --people-h: min(58svh, 620px);
+    --people-w: min(72vw, 620px);
+    --people-right: 0vw;
     --people-x: 0px;
     --people-y: 0px;
   }
@@ -662,8 +675,9 @@ section:not(.hero):not(.closing){padding-top:clamp(100px,12vw,140px)}
 }
 @media(max-width:700px){
   .hero{
-    --people-h: min(74svh, 700px);
-    --people-right: -34vw;
+    --people-h: min(54svh, 560px);
+    --people-w: min(78vw, 560px);
+    --people-right: 0vw;
   }
   .hero-top{max-width:min(50%,300px)}
   .hero-names{font-size:clamp(42px,8vw,54px)}
@@ -675,8 +689,9 @@ section:not(.hero):not(.closing){padding-top:clamp(100px,12vw,140px)}
   .hero{
     --city-pos: 42% 0%;
     --city-size: auto 140%;
-    --people-h: min(70svh, 640px);
-    --people-right: -46vw;
+    --people-h: min(50svh, 107vw);
+    --people-w: 100%;
+    --people-right: 0vw;
     --people-x: 0px;
     --people-y: 0px;
   }
@@ -697,8 +712,9 @@ section:not(.hero):not(.closing){padding-top:clamp(100px,12vw,140px)}
 }
 @media(max-width:400px){
   .hero{
-    --people-h: min(66svh, 600px);
-    --people-right: -54vw;
+    --people-h: min(42svh, 98vw);
+    --people-w: 100%;
+    --people-right: 0vw;
   }
   .hero-top{max-width:52%}
   .hero-lead{max-width:min(156px,46vw)}
@@ -716,6 +732,7 @@ section:not(.hero):not(.closing){padding-top:clamp(100px,12vw,140px)}
   .timebox strong{font-size:clamp(28px,6.4vh,38px)}
 }
 @media(max-height:700px) and (max-width:860px){
+  .hero{--people-h: min(44svh, 100vw)}
   .hero-inner{padding-top:58px;padding-bottom:120px}
   .hero-invite{margin-top:10px}
   .hero-names{margin-top:8px}
@@ -732,6 +749,13 @@ section:not(.hero):not(.closing){padding-top:clamp(100px,12vw,140px)}
   .count-label{margin-bottom:4px}
   .timebox strong{font-size:clamp(24px,6.8vh,32px)}
   .scroll-hint{bottom:8px}
+}
+@media(max-height:420px){
+  .hero{
+    --people-h: min(76svh, 300px);
+    --people-w: min(48vw, 420px);
+    --people-right: 0vw;
+  }
 }
 @media(max-height:420px) and (max-width:860px){
   .hero-inner{padding-bottom:12px}
@@ -824,11 +848,13 @@ body.gate-open{overflow:hidden}
     </button>
     <div class="hero-slide">1 / 9</div>
   </div>
+  <div class="hero-people-wrap">
+    <img class="hero-people" src="assets/wife.png" alt="Артем и Анастасия">
+  </div>
   <div class="hero-inner">
-    <img class="hero-people" src="assets/people3.png" alt="Артем и Анастасия">
     <div class="hero-top">
       <div class="gta-logo" aria-label="Grand Theft Auto VI">
-        <span>grand</span><span>theft</span><span class="gta-last">auto <b>VI</b></span>
+        <span>grand</span><span>theft</span><span class="gta-last">hearts <b>VI</b></span>
       </div>
       <h1>
         <span class="hero-invite">ПРИГЛАШАЕМ<br>НА СВАДЬБУ</span>
@@ -1111,7 +1137,7 @@ heroObserver.observe(document.getElementById('home'));
 
 /* Трек: assets/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Lizard Wizard.mp3
    Старт с начала, луп, автозапуск, HUD/FAB выключают. */
-const MUSIC_START = 0;
+const MUSIC_START = 33;
 const TRACK_SRC = 'assets/' + encodeURIComponent('Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Lizard Wizard.mp3');
 const musicToggle = document.getElementById('musicToggle');
 const topMusicToggle = document.getElementById('topMusicToggle');
